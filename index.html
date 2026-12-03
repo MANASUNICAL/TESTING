@@ -3,217 +3,215 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111026">
-  <title>Thank You, Unical! ✨</title>
+  <meta name="theme-color" content="#16151b">
+  <meta name="description" content="A thank-you to Unical from Satyavardhan and Manas.">
+  <title>Thank you, Unical!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #111026;
-      color: #fff;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      color: #faf8ff;
+      background: #16151b;
+      --muted: #c4bfce;
+      --line: #484350;
+      --lime: #ddfa83;
+      --lilac: #cbb5ff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse at 18% 18%, rgb(120 76 255 / 22%), transparent 38%),
-        radial-gradient(ellipse at 85% 78%, rgb(255 91 164 / 15%), transparent 34%),
-        #111026;
-    }
-
-    .glow {
-      position: fixed;
-      width: 340px;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: #8d5cff;
-      filter: blur(130px);
-      opacity: 0.19;
-      pointer-events: none;
-    }
-
-    .glow-one {
-      top: -190px;
-      left: -120px;
-    }
-
-    .glow-two {
-      right: -180px;
-      bottom: -180px;
-      background: #ff5ba4;
+      min-height: 100vh;
+      padding: clamp(1rem, 5vw, 4rem);
+      background-image: radial-gradient(#484350 1px, transparent 1px);
+      background-size: 24px 24px;
     }
 
     main {
+      width: min(100%, 69rem);
+      margin-inline: auto;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.75rem;
+      background: #201e27;
+      box-shadow: 0 20px 64px #110f16b3;
+    }
+
+    .hero {
       position: relative;
-      width: min(100%, 680px);
-      padding: clamp(32px, 8vw, 72px);
-      border: 1px solid rgb(255 255 255 / 12%);
-      border-radius: 32px;
-      background: linear-gradient(145deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 3%));
-      box-shadow: 0 30px 100px rgb(0 0 0 / 35%);
-      text-align: center;
-      backdrop-filter: blur(18px);
-      animation: rise-in 700ms cubic-bezier(.2, .8, .2, 1) both;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(2rem, 7vw, 5rem);
+      border-bottom: 1px solid var(--line);
     }
 
-    .sparkle {
+    .hero::after {
+      content: "";
       position: absolute;
-      color: #ffd76a;
-      animation: twinkle 2.4s ease-in-out infinite;
+      z-index: -1;
+      inset: 0 0 0 auto;
+      width: 45%;
+      background: radial-gradient(ellipse at 95% 15%, #5c447d, transparent 72%);
     }
 
-    .sparkle-one {
-      top: 12%;
-      left: 12%;
-      font-size: 24px;
-    }
-
-    .sparkle-two {
-      top: 19%;
-      right: 12%;
-      color: #a999ff;
-      font-size: 18px;
-      animation-delay: 600ms;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0 0 24px;
-      padding: 9px 14px;
-      border: 1px solid rgb(255 255 255 / 12%);
+    .note {
+      display: inline-block;
+      margin: 0 0 1.5rem;
+      padding: .4rem .8rem;
+      border: 1px solid var(--line);
       border-radius: 999px;
-      background: rgb(255 255 255 / 5%);
-      color: #d3ccff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 600;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(3rem, 10vw, 5.5rem);
-      font-weight: 850;
-      letter-spacing: -0.075em;
-      line-height: 0.95;
+      font-size: clamp(3.25rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: -.085em;
+      line-height: .88;
     }
 
     h1 span {
       display: block;
-      margin-top: 12px;
-      background: linear-gradient(100deg, #c5b7ff 8%, #ff9ac4 88%);
-      background-clip: text;
-      color: transparent;
+      margin-top: .12em;
+      color: var(--lilac);
     }
 
     .message {
-      max-width: 430px;
-      margin: 24px auto 0;
-      color: #c2bfd3;
-      font-size: clamp(1rem, 2.5vw, 1.12rem);
-      line-height: 1.7;
+      max-width: 32rem;
+      margin: 1.75rem 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.6;
     }
 
-    .username {
-      display: inline-block;
-      margin-top: 28px;
-      padding: 12px 18px;
-      border: 1px solid rgb(255 255 255 / 12%);
-      border-radius: 14px;
-      background: rgb(10 9 25 / 35%);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 650;
-      letter-spacing: 0.01em;
+    .sparkle {
+      position: absolute;
+      z-index: -1;
+      top: 10%;
+      right: 10%;
+      color: var(--lime);
+      font-size: clamp(4rem, 15vw, 12rem);
+      line-height: 1;
+      transform: rotate(14deg);
     }
 
-    .username span {
-      margin-right: 7px;
-      color: #9c8bff;
+    .profiles {
+      padding: clamp(1rem, 4vw, 2.5rem) clamp(1rem, 7vw, 5rem);
     }
 
-    .cta {
-      display: inline-flex;
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      letter-spacing: -.035em;
+    }
+
+    .profile-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .profile {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 30px;
-      padding: 14px 20px;
-      border-radius: 14px;
-      background: linear-gradient(110deg, #8b6bff, #d06bdb);
-      box-shadow: 0 10px 28px rgb(142 94 255 / 27%);
-      color: #fff;
-      font-size: 0.95rem;
-      font-weight: 750;
+      gap: .85rem;
+      min-height: 5.5rem;
+      height: 100%;
+      padding: .9rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: #292631;
+      color: inherit;
       text-decoration: none;
-      transition: transform 180ms ease, box-shadow 180ms ease;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
 
-    .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgb(142 94 255 / 38%);
+    .profile:hover {
+      border-color: var(--accent);
+      background: #34303f;
     }
 
-    .cta:focus-visible {
-      outline: 3px solid #fff;
-      outline-offset: 4px;
+    .profile:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    .footer {
-      margin: 34px 0 0;
-      color: #88859d;
-      font-size: 0.83rem;
+    .profile-list li { --accent: var(--lilac); }
+    .profile-list li:nth-child(2) { --accent: var(--lime); }
+
+    .initial {
+      display: grid;
+      flex: 0 0 2.75rem;
+      place-items: center;
+      height: 2.75rem;
+      border-radius: .75rem;
+      background: var(--accent);
+      color: #201e27;
+      font-weight: 700;
     }
 
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(18px) scale(.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .profile strong, .handle { display: block; }
+
+    .handle {
+      margin-top: .15rem;
+      color: var(--muted);
+      font-size: .875rem;
+      overflow-wrap: anywhere;
     }
 
-    @keyframes twinkle {
-      50% { opacity: 0.45; transform: scale(.8) rotate(12deg); }
+    @media (max-width: 42rem) {
+      .profile-list { grid-template-columns: 1fr; }
+
+      .hero { padding: 2rem 1.25rem; }
+
+      .sparkle {
+        top: 7%;
+        right: 6%;
+        font-size: 3rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
+      .profile { transition: none; }
     }
   </style>
 </head>
 <body>
-  <div class="glow glow-one" aria-hidden="true"></div>
-  <div class="glow glow-two" aria-hidden="true"></div>
-
   <main>
-    <span class="sparkle sparkle-one" aria-hidden="true">✦</span>
-    <span class="sparkle sparkle-two" aria-hidden="true">✧</span>
-    <p class="eyebrow"><span aria-hidden="true">✺</span> A little appreciation</p>
-    <h1>Thank you,<span>Unical!</span></h1>
-    <p class="message">
-      For hooking me up with a GitHub account — you just made building,
-      creating, and shipping way more exciting. This one’s for you! 💜
-    </p>
-    <div class="username"><span aria-hidden="true">⌘</span> @SATYAVARDHANUNICAL</div>
-    <br>
-    <a class="cta" href="https://github.com/SATYAVARDHANUNICAL" target="_blank" rel="noopener noreferrer">
-      Check out the GitHub <span aria-hidden="true">↗</span>
-    </a>
-    <p class="footer">Big thanks. Big ideas. Let’s build something cool. ✨</p>
+    <header class="hero">
+      <p class="note">A little appreciation</p>
+      <span class="sparkle" aria-hidden="true">&#10022;</span>
+      <h1>Thank you,<span>Unical!</span></h1>
+      <p class="message">Thanks for getting us set up on GitHub. We&rsquo;re excited to build and share what we make next.</p>
+    </header>
+
+    <section class="profiles" aria-labelledby="profiles-title">
+      <h2 id="profiles-title">Find us on GitHub</h2>
+      <ul class="profile-list">
+        <li>
+          <a class="profile" href="https://github.com/SATYAVARDHANUNICAL">
+            <span class="initial" aria-hidden="true">S</span>
+            <span><strong>Satyavardhan</strong><span class="handle">@SATYAVARDHANUNICAL</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="profile" href="https://github.com/MANASUNICAL">
+            <span class="initial" aria-hidden="true">M</span>
+            <span><strong>Manas</strong><span class="handle">@MANASUNICAL</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
